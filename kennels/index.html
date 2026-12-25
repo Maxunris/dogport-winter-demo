@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9f8fb">
@@ -8,6 +8,8 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./dogs/residents.css">
+  <meta name="robots" content="noindex,nofollow">
 </head>
 <body data-scene="yard">
   <header>
@@ -38,7 +40,7 @@
     </section>
     <section class="fund" aria-label="Условный сбор">
       <div class="status"><span id="phase" aria-live="polite"></span><span id="percent"></span></div>
-      <div class="bar" role="progressbar" aria-label="Собрано" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="8400"><div></div></div>
+      <div class="bar demo-track"><input id="range" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях"><div></div></div>
       <div class="total"><strong id="total"></strong><span>из 20 000 ₽</span></div>
       <button class="primary" id="help"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg><span>Помочь с вольером</span></button>
       <small id="notice">Все суммы условные. Деньги не списываются.</small>

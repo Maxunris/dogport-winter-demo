@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru" data-view="road">
-<head><meta name="robots" content="noindex,nofollow">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e0f6ee">
@@ -9,6 +9,8 @@
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <title>Догпорт · Сбор на корм · Демо</title>
   <script defer src="./app.js"></script>
+  <link rel="stylesheet" href="./dogs/residents.css">
+  <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
   <svg aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -64,7 +66,7 @@
 
       <section class="fund" aria-label="Пробный сбор">
         <div class="money"><strong id="total">31 500 ₽</strong> <span>из 50 000 ₽</span> <b id="percent">63%</b></div>
-        <div class="meter" role="progressbar" aria-label="Сумма пробного сбора в рублях" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="31500">
+        <div class="meter demo-track"><input id="range" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях">
           <div class="fill"><svg aria-hidden="true"><use href="#paw"/></svg></div>
         </div>
         <button id="help" class="primary">
