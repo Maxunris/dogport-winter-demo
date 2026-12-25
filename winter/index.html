@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07192c">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Сено для собак · Догпорт · Демонстрация</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./app.css">
+<script src="./hay.js" defer></script>
+</head>
+<body>
+<main id="page" data-mode="0">
+  <canvas id="view" aria-label="Заснеженный двор Догпорта. Поверните шар пальцем, мышью или стрелками." tabindex="0"></canvas>
+  <div id="shade"></div>
+  <header>
+    <img alt="Догпорт" src="./assets/logo.svg">
+    <nav aria-label="Варианты снежного шара">
+      <button aria-pressed="true">Хрусталь</button><button aria-pressed="false">Карусель</button><button aria-pressed="false">Сияние</button>
+    </nav>
+    <span class="demo">Демо · без списаний</span>
+  </header>
+  <div id="stage">
+    <button class="tag" hidden><img alt="" src="./assets/gelya.webp">Геля</button>
+    <button class="tag" hidden><img alt="" src="./assets/sanni.webp">Санни</button>
+    <button class="tag" hidden><img alt="" src="./assets/alfa.webp">Альфа</button>
+  </div>
+  <section>
+    <div class="caps">Сено для приюта</div>
+    <h1>Снежный <em>шар</em></h1>
+    <p id="thought"><span id="quote"></span><span id="speaker"></span></p>
+  </section>
+  <div id="progress">
+    <p id="appealShort">С сухим сеном в будках собакам теплее спать зимой.</p>
+    <p id="report" hidden role="status">В примере сено разложено. Фотоотчёта о закупке и утеплении пока нет.</p>
+    <div class="row"><b id="money">0 ₽</b><span>из 50 000 ₽ · пример</span></div>
+    <input id="range" type="range" aria-label="Пример суммы сбора" min="0" max="50000" step="1" value="0">
+    <button class="primary" id="give"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 -1 12 6 17 -1 27 5 21 12Z"/></svg><span>Помочь с сеном</span></button>
+  </div>
+  <footer>
+    <div class="tools">
+      <button id="pause" aria-label="Пауза" title="Пауза"></button>
+      <button id="again" aria-label="Начать заново" title="Начать заново"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
+      <button id="home" aria-label="Вернуть камеру" title="Вернуть камеру"><svg viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5M21 4v5M3 15v5h5M16 20h5v-5"/><circle cx="12" cy="12" r="4"/></svg></button>
+    </div>
+    <span id="hint">Поверните шар или коснитесь стекла</span>
+    <div class="actions">
+      <button id="special" class="glass">Рисовать</button>
+      <button id="action" class="glass"><svg viewBox="0 0 24 24"><path d="M6 17a8 8 0 1 1 12 0H6zm-1 4h14M1 6l2-3m18 0 2 3M9 10l3 2 3-2m-3-3v6"/></svg><span id="actionName">Встряхнуть шар</span></button>
+    </div>
+  </footer>
+  <div id="notice" role="status" hidden></div>
+  <noscript>Для просмотра снежного шара включите JavaScript.</noscript>
+</main>
+<dialog id="portrait" aria-labelledby="name">
+  <button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+  <img id="photo" alt=""><div><b id="name"></b><p id="story"></p></div>
+</dialog>
+<dialog id="payment" aria-labelledby="paytitle">
+  <form id="payform" novalidate>
+    <button type="button" class="dismiss" aria-label="Закрыть окно">×</button>
+    <div class="caps">Пробный взнос</div>
+    <h2 id="paytitle">Помочь с сеном</h2>
+    <p>Выберите сумму и посмотрите, как вырастет стог.</p>
+    <p id="demo">Это пример. Деньги не спишутся.</p>
+    <div id="amounts"></div>
+    <label for="cash">Своя сумма в рублях</label>
+    <input type="text" inputmode="numeric" id="cash" autocomplete="off" maxlength="10" aria-describedby="issues">
+    <small id="issues" role="status"></small>
+    <button type="submit" class="primary" id="submit"></button>
+    <button type="button" id="cancel">Отмена</button>
+  </form>
+</dialog>
+</body></html>

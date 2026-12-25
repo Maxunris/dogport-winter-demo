@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><title>Догпорт · Прогулка</title>
+<link rel="stylesheet" href="profile.css">
+<header><a id="home" href="index.html">Догпорт</a><small>Тест · без заявок и платежей</small></header>
+<main>
+<section id="catalog" hidden>
+<p class="tag">Виртуальная прогулка</p>
+<h1>К кому заглянем?</h1>
+<p>Выбери собаку или начни прогулку у ворот.</p>
+<div class="links"><a id="entrance" href="walk.html">Начать у ворот</a><a id="resume" hidden></a></div>
+<label for="search">Найти по кличке</label>
+<input type="search" id="search" placeholder="Например, Марс" autocomplete="off">
+<p id="count" role="status"></p><div id="list"></div>
+</section>
+<article id="profile" hidden>
+<figure hidden><img alt="" id="photo"><figcaption></figcaption></figure>
+<section>
+<p id="place" class="tag"></p><h1 id="name"></h1>
+<p id="story"></p>
+<div class="links"><a id="walk">Вернуться к вольеру</a><a id="back" hidden>К профилю</a></div>
+<nav><a id="meet">Знакомство</a><a id="help">Помощь приюту</a></nav>
+<p class="note">Место указано по схеме 3D-тура. Актуальный статус уточняет команда приюта.</p>
+</section></article>
+<section hidden id="missing"><h1>Профиль недоступен</h1><p>Для этой ссылки нет подтверждённого места в прогулке.</p><a href="index.html">К списку питомцев</a></section>
+</main>
+<script src="residents.js"></script><script src="routes.js"></script><script src="profile.js"></script>
+</html>

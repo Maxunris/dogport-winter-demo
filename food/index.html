@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru" data-view="road">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e0f6ee">
+  <meta name="description" content="Демо сбора на корм для собак Догпорта. Выберите сюжет и посмотрите, как меняется запас корма. Без списаний.">
+  <link href="./app.css" rel="stylesheet">
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <title>Догпорт · Сбор на корм · Демо</title>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="paw" viewBox="0 0 24 24">
+        <ellipse cx="8.34" cy="5.6" rx="2.64" ry="3.84" transform="rotate(-13 8.34 5.6)"/>
+        <ellipse cx="15.66" cy="5.6" rx="2.64" ry="3.84" transform="rotate(13 15.66 5.6)"/>
+        <ellipse cx="3.35" cy="11.06" rx="2.39" ry="3.28" transform="rotate(-24 3.35 11.06)"/>
+        <ellipse cx="20.65" cy="11.06" rx="2.39" ry="3.28" transform="rotate(24 20.65 11.06)"/>
+        <path d="M12 10.1c-2.9 0-5.3 3.5-7.1 6.1-2.6 3.6.1 7 3.9 5.65a9.82 9.82 0 0 1 6.4 0c3.8 1.35 6.5-2.05 3.9-5.65-1.8-2.6-4.2-6.1-7.1-6.1Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="shell">
+    <header>
+      <div class="brand" role="img" aria-label="Догпорт — центр помощи животным"></div>
+      <nav aria-label="Выберите сюжет">
+        <button data-variant="road" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17V5h13v12m0-9h4l3 5v4H2"/><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="18" r="2.4"/></svg>Доставка
+        </button>
+        <button data-variant="kitchen" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15a5 5 0 0 1 2-9 5.4 5.4 0 0 1 10 0 5 5 0 0 1 2 9v6H5zm0 2h14m-9 0-.7-5m4.7 5 .7-5"/></svg>Кухня
+        </button>
+        <button data-variant="mill" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10 5 2 2 5l7 5m3 0 8-7 2 3-7 4m-3 0 9 6-2 3-6-6m-1-3-9 6 2 3 6-6m-2 4-1 5h8l-1-5"/></svg>Мельница
+        </button>
+      </nav>
+      <span class="badge"><span></span> Демо <i>без списаний</i></span>
+    </header>
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#paw"/></svg>Сбор на корм</div>
+        <h1><span id="headline">Полный кузов</span> <em id="accent">добрых дел</em></h1>
+        <p id="story">Наполним кузов кормом для собак Догпорта. Каждый пробный взнос добавляет немного груза.</p>
+      </section>
+
+      <section class="visual" aria-label="Интерактивная иллюстрация">
+        <div class="stage-box">
+          <canvas id="stage" tabindex="0" role="button" aria-describedby="hint" aria-label="Грузовик с кормом. Нажмите, чтобы подпрыгнула собака."></canvas>
+          <img hidden id="preview" alt="" src="./previews/0.png">
+        </div>
+        <div class="controls">
+          <button class="round" id="pause" aria-label="Приостановить анимацию" title="Приостановить анимацию">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path id="pause-symbol" d="M8 5v14m8-14v14"/></svg>
+          </button>
+          <button id="play"><svg aria-hidden="true"><use href="#paw"/></svg><span>Позвать собаку</span></button>
+          <button class="round" id="reset-view" title="Вернуть исходный ракурс" aria-label="Вернуть исходный ракурс">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <p id="hint">Поверните сцену пальцем, мышью или стрелками</p>
+      </section>
+
+      <section class="fund" aria-label="Пробный сбор">
+        <div class="money"><strong id="total">31 500 ₽</strong> <span>из 50 000 ₽</span> <b id="percent">63%</b></div>
+        <div class="meter" role="progressbar" aria-label="Сумма пробного сбора в рублях" aria-valuemin="0" aria-valuemax="50000" aria-valuenow="31500">
+          <div class="fill"><svg aria-hidden="true"><use href="#paw"/></svg></div>
+        </div>
+        <button id="help" class="primary">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9.8 19 2 14 2 8.5c0-5.9 7-7.9 10-3.1C15 .6 22 2.6 22 8.5 22 14 14.2 19 12 21Z"/></svg>
+          <span>Помочь с кормом</span>
+        </button>
+        <p class="fine">Суммы условные. Деньги не списываются.</p>
+        <p id="status" role="status" aria-atomic="true"></p>
+      </section>
+    </main>
+    <noscript>Для показа демо включите JavaScript в браузере.</noscript>
+  </div>
+  <dialog id="gift" aria-labelledby="gift-title" aria-describedby="notice">
+    <form novalidate>
+      <button class="round" type="button" id="close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+      </button>
+      <div class="eyebrow"><svg aria-hidden="true"><use href="#paw"/></svg>Демо</div>
+      <h2 id="gift-title">Пробный взнос</h2>
+      <p id="notice">Все суммы условные. Деньги не спишутся.</p>
+      <div id="presets">
+        <button type="button" data-amount="300">300 ₽</button>
+        <button type="button" data-amount="500">500 ₽</button>
+        <button type="button" data-amount="1000">1 000 ₽</button>
+      </div>
+      <label for="amount">Сумма в рублях</label>
+      <input id="amount" inputmode="numeric" pattern="[0-9]*" required autocomplete="off" aria-describedby="error" maxlength="10">
+      <p id="error" role="alert"></p>
+      <button type="button" id="finish"></button>
+      <button type="submit" class="primary" id="confirm">Подтвердить</button>
+    </form>
+  </dialog>
+</body>
+</html>

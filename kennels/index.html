@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex,nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f8fb">
+  <title>Строим вольеры · Догпорт</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body data-scene="yard">
+  <header>
+    <img src="./assets/logo.svg" alt="Догпорт, центр помощи животным" width="160" height="41">
+    <nav aria-label="Варианты вольера">
+      <button data-view="yard" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>Двор</button>
+      <button data-view="wood" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m3 20 9-10m-3-3 3-4 9 8-3 3-4-4-3 2-3-3z"/></svg>Мастерская</button>
+      <button data-view="snow" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10m0-10L3 17M9 4l3 3 3-3m0 16-3-3-3 3M3 10l4-1-1-4m12 0-1 4 4 1M3 14l4 1-1 4m12 0-1-4 4-1"/></svg>Север</button>
+    </nav>
+    <span class="demo">Демо <span>· без списаний</span></span>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>Строим <em>вольеры</em></h1>
+      <p>Чтобы после прогулки у каждой собаки было сухое место под крышей.</p>
+    </section>
+    <section class="art" aria-label="Модель вольера">
+      <div id="viewport"><canvas id="scene" tabindex="0" aria-label="Вольер и собака. Вращайте стрелками вправо и влево. Пробел возвращает исходный вид."></canvas>
+      <p id="fallback" hidden>Для показа модели включите WebGL 2 в браузере.</p>
+      <div id="reaction" role="status"></div>
+      </div>
+      <div id="tools">
+        <button id="left" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button id="home" title="Вернуть исходный вид"><svg viewBox="0 0 24 24"><path d="M4 13c-5-7 19-8 17-1-1 4-9 5-15 3m3-3-3 3 3 4"/></svg>Вращайте модель</button>
+        <button id="right" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+        <button id="motion" aria-label="Приостановить движение"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></svg></button>
+      </div>
+    </section>
+    <section class="fund" aria-label="Условный сбор">
+      <div class="status"><span id="phase" aria-live="polite"></span><span id="percent"></span></div>
+      <div class="bar" role="progressbar" aria-label="Собрано" aria-valuemin="0" aria-valuemax="20000" aria-valuenow="8400"><div></div></div>
+      <div class="total"><strong id="total"></strong><span>из 20 000 ₽</span></div>
+      <button class="primary" id="help"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg><span>Помочь с вольером</span></button>
+      <small id="notice">Все суммы условные. Деньги не списываются.</small>
+    </section>
+  </main>
+  <dialog aria-labelledby="heading">
+    <form novalidate>
+      <button type="button" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+      <h2 id="heading">Помочь с вольером</h2>
+      <p>Демо. Все суммы условные. Деньги не списываются.</p>
+      <div class="presets"><button type="button" data-amount="500">500 ₽</button><button type="button" data-amount="1500">1 500 ₽</button><button type="button" data-amount="3000">3 000 ₽</button></div>
+      <label for="amount">Сумма в рублях</label>
+      <input id="amount" inputmode="numeric" autocomplete="off" required aria-describedby="error">
+      <div id="error" role="alert"></div>
+      <button type="button" id="rest"></button>
+      <button class="primary" id="confirm">Подтвердить взнос</button>
+    </form>
+  </dialog>
+  <noscript>Для показа вольера включите JavaScript.</noscript>
+</body></html>
