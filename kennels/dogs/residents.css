@@ -33,3 +33,7 @@ dialog.resident-card{position:fixed;max-height:90svh;overflow:auto;width:min(365
 .care-meter{height:9px;margin:14px 0 22px;background:var(--line);border-radius:8px}
 .care-meter .fill{position:relative;height:100%;background:var(--accent);border-radius:8px}
 .care-meter .fill:after{content:'';position:absolute;right:0;top:50%;width:17px;height:17px;background:var(--accent);border-radius:50%;border:3px solid white;box-shadow:0 1px 5px #0002;transform:translate(50%,-50%)}
+.resident-card .to-tail{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 19px;margin:17px 0 0;background:#164d43;color:#fffaf0;border-radius:26px;font:650 16px/1.3 Rubik,Arial,sans-serif;text-decoration:none}
+.resident-card .to-tail span{font-size:21px;line-height:1}
+.resident-card .to-tail:hover{background:#0b3730}
+@media(max-height:660px){.resident-card img{height:27svh}.resident-card section{padding:15px 20px}}

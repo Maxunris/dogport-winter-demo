@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e0f6ee">
   <meta name="description" content="Демо сбора на корм для собак Догпорта. Выберите сюжет и посмотрите, как меняется запас корма. Без списаний.">
-  <link href="./app.css" rel="stylesheet">
+  <link href="./app.css?v=b5501928ee" rel="stylesheet">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <title>Догпорт · Сбор на корм · Демо</title>
-  <script defer src="./app.js?v=8efaa9ca99"></script>
-  <link rel="stylesheet" href="./dogs/residents.css?v=c6c81f6b03">
+  <script defer src="./app.js?v=11659ebbd2"></script>
+  <link rel="stylesheet" href="./dogs/residents.css?v=ef85e6d113">
   <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -50,7 +50,7 @@
       <section class="visual" aria-label="Интерактивная иллюстрация">
         <div class="stage-box">
           <canvas id="stage" tabindex="0" role="button" aria-describedby="hint" aria-label="Грузовик с кормом. Нажмите, чтобы подпрыгнула собака."></canvas>
-          <img hidden id="preview" alt="" src="./previews/0.png">
+          <img hidden id="preview" alt="" src="./previews/0.png?v=07f13d3c00">
         </div>
         <div class="controls">
           <button class="round" id="pause" aria-label="Приостановить анимацию" title="Приостановить анимацию">
@@ -66,9 +66,10 @@
 
       <section class="fund" aria-label="Пробный сбор">
         <div class="money"><strong id="total">31 500 ₽</strong> <span>из 50 000 ₽</span> <b id="percent">63%</b></div>
-        <div class="meter demo-track"><input id="range" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях">
+        <div class="meter demo-track"><input id="range" aria-describedby="stock remaining" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях">
           <div class="fill"><svg aria-hidden="true"><use href="#paw"/></svg></div>
         </div>
+        <p class="stock"><strong id="stock"></strong><span id="remaining"></span></p>
         <button id="help" class="primary">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9.8 19 2 14 2 8.5c0-5.9 7-7.9 10-3.1C15 .6 22 2.6 22 8.5 22 14 14.2 19 12 21Z"/></svg>
           <span>Помочь с кормом</span>

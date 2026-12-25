@@ -1,4 +1,13 @@
-import {preview} from './flow.js'
+import "./story.js?v=f2a3e9ccb9";
+import {returnLink} from './routes.js?v=70f3a2d23e'
+const entry=returnLink(new URLSearchParams(location.search).get('from'))
+if(entry){
+  const back=document.getElementById('back-to-scene')
+  back.href=new URL('../../'+entry.path,document.querySelector('[aria-current=page]').href).href
+  back.textContent='← '+entry.text
+  back.hidden=false
+}
+import {preview} from './flow.js?v=278a07dd91'
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
 const dog=document.body.dataset, dialog=$('#dialog'), lightbox=$('#lightbox')
 const status=$('#toast'), amountLabel=n=>Number(n).toLocaleString('ru-RU')+' ₽'
@@ -50,7 +59,7 @@ model.onclick=async()=>{
   loading=true
   try {
     await import('./three.min.js')
-    await import('./stage.js')
+    await import('./stage.js?v=f5274fd3bf')
     const image=photos[0].querySelector('img')
     await image.decode()
     stage=window.startProfileScene(studio, Number(dog.model), image)
@@ -84,12 +93,12 @@ $('#share').onclick=async()=>{
     $('#return').onclick=()=>dialog.close()
   }
 }
-const canGift=dog.gift==='true', canSupport=dog.support==='true'
+const canGift=dog.gift==='true' && !!$('#help [data-action=gift]'), canSupport=dog.support==='true'
 const price=Number(dog.price)
-const disclaimer='<p class="fine">Это пробный шаг. Деньги не спишутся. Данные не отправляются.</p>'
+const disclaimer='<p class="fine">Демо · Деньги не спишутся. Данные не отправляются.</p>'
 function start(kind,monthly=false,amount='500') {
   if(kind==='meet')return info('Знакомство','Уточните у команды приюта, возможна ли встреча. Перед поездкой согласуйте время и узнайте, как лучше подойти к собаке. Запись через эту страницу пока закрыта.')
-  if(!canSupport || (kind!=='support' && !canGift))return
+  if(!dog.id || !canSupport || (kind!=='support' && !canGift))return
   const order=kind==='order', support=kind==='support'
   const title=order?'Заказ в пункт выдачи':support?'Выберите сумму':'Подарок'
   const buttons=['300','500','1000'].map(n=>`<button data-amount="${n}" type="button" aria-pressed="${amount===n}">${amountLabel(n)}</button>`).join('')
@@ -100,42 +109,51 @@ function start(kind,monthly=false,amount='500') {
     </div>
     <div class="prices">${buttons}</div>
     <label>Сумма в рублях<input id="amount" type="text" inputmode="numeric" required pattern="[1-9][0-9]{0,5}" maxlength="6" value="${amount}" autocomplete="off"></label>
-    <label class="agree" ${monthly?'':'hidden'}><input id="consent" type="checkbox" ${monthly?'required':''}>Я выбираю ежемесячный взнос для этой собаки</label>
-    <p class="fine">Вы пробуете общую помощь этой собаке. Это отдельный взнос, он не оплачивает подарок.</p>`:`
-    <h3>${$('#wish').textContent}</h3>
+    <label class="agree" ${monthly?'':'hidden'}><input id="consent" type="checkbox" autocomplete="off" ${monthly?'required':''}><span id="consent-text"></span></label>
+    <p class="fine">Это отдельная помощь выбранной собаке. Взнос не оплачивает подарок.</p>`:`
+    <h3 id="gift-name"></h3>
     <p>${order?'Примерная стоимость':'Стоимость в каталоге'} — ${amountLabel(price)}</p>
-    ${order?'<p>Сначала согласуйте товар и пункт выдачи с приютом. После заказа передайте волонтёру код получения. В демо адрес и код не требуются.</p>':''}`}
+    ${order?'<p>Перед заказом согласуйте товар и пункт выдачи с приютом. В демо адрес и код получения не нужны.</p>':'<p>Вы выбрали разовый взнос на этот подарок.</p>'}`}
     ${disclaimer}<button class="btn primary wide" id="continue">Проверить выбор</button>
   </form>`)
   if(support){
-    const value=$('#amount')
+    const value=$('#amount'), consent=$('#consent')
     for(const b of all('[data-cycle]'))b.onclick=()=>{
       monthly=b.dataset.cycle==='month'
       all('[data-cycle]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
       $('.agree').hidden=!monthly
-      $('#consent').required=monthly
-      $('#consent').checked=false
+      consent.required=monthly
+      consent.checked=false
     }
     const sync=()=>{
       for(const b of all('[data-amount]')) b.setAttribute('aria-pressed',String(b.dataset.amount===value.value))
-      value.setCustomValidity(/^[1-9]\d{0,5}$/.test(value.value)?'':'Введите целую сумму от 1 до 999 999 ₽')
+      const valid=/^[1-9]\d{0,5}$/.test(value.value)
+      value.setCustomValidity(valid?'':'Введите целую сумму от 1 до 999 999 ₽')
+      consent.checked=false
+      consent.disabled=!valid
+      $('#consent-text').textContent=valid
+        ?`Я выбираю ежемесячный взнос ${amountLabel(value.value)} для этой собаки в демо`
+        :'Укажите сумму ежемесячного взноса'
     }
     for(const b of all('[data-amount]')) b.onclick=()=>{value.value=b.dataset.amount;sync()}
     value.oninput=sync
-  }
+    sync()
+  } else $('#gift-name').textContent=$('#wish').textContent
   $('#form').onsubmit=e=>{
     e.preventDefault()
     const result=preview({kind,amount:$('#amount')?.value,monthly,recipient:dog.id,consent:$('#consent')?.checked,giftPrice:price,canGift,canSupport})
     if(!result || result.recipient!==dog.id)return
-    const action=order?'Самостоятельный заказ в пункт выдачи':support?(result.monthly?'Ежемесячная помощь':'Разовая помощь'):$('#wish').textContent
-    panel('Проверьте выбор',`<p>${action}</p><h3>${dog.name} · ${amountLabel(result.amount)}${result.monthly?' в месяц':''}</h3>${disclaimer}
+    const action=order?'Самостоятельный заказ в пункт выдачи':support?(result.monthly?'Ежемесячная помощь':'Разовая помощь'):'Разовый взнос на подарок'
+    panel('Проверьте выбор',`<div class="review"><span>${action}</span>${support?'':'<b id="gift-name"></b>'}
+      <strong>${order?'Около ':''}${amountLabel(result.amount)}${result.monthly?' в месяц':''}</strong></div>${disclaimer}
       <button class="btn primary wide" id="confirm">Подтвердить в демо</button>
       <button class="btn line wide" id="edit">Изменить выбор</button>`)
+    if(!support)$('#gift-name').textContent=$('#wish').textContent
     $('#edit').onclick=()=>start(kind,result.monthly,String(result.amount))
     $('#confirm').onclick=()=>info('Проба завершена',order?'Заказ не создан. Приют не получал сообщения.':'Списаний не было. Подписка не оформлена. История помощи осталась без изменений.')
   }
 }
 for(const button of all('[data-action]')) button.onclick=()=>{
   const action=button.dataset.action
-  start(action==='monthly'?'support':action,action==='monthly')
+  start(action==='monthly'||action==='once'?'support':action,action==='monthly')
 }

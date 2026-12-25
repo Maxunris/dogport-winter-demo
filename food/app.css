@@ -66,7 +66,9 @@ h1 em{display:block;font:700 1.26em/.9 Caveat,cursive;letter-spacing:-.035em;col
 .money{display:flex;align-items:baseline;gap:8px;font-size:clamp(15px,1.24vw,18px);white-space:nowrap;color:var(--muted)}
 .money strong{font-size:1.74em;letter-spacing:-.04em;color:var(--ink);font-weight:670}
 .money b{margin-left:auto;color:var(--ink)}
-.meter{height:12px;border-radius:33px;background:var(--track);margin:13px 0 32px}
+.meter{height:12px;border-radius:33px;background:var(--track);margin:13px 0 19px}
+.stock{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;margin-bottom:16px;font-size:clamp(13px,1.16vw,16px);color:var(--muted);font-variant-numeric:tabular-nums}
+.stock strong{color:var(--ink);font-weight:550}
 .fill{position:relative;width:0;height:100%;border-radius:33px;background:var(--bar)}
 .fill svg{position:absolute;right:0;top:50%;transform:translate(48%,-50%) rotate(10deg);color:var(--label);background:var(--bar);border-radius:50%;width:30px;height:30px;padding:5px;box-shadow:0 0 0 3px var(--bg)}
 .primary{width:100%;padding:0 16px;background:var(--button);color:var(--label);font-size:19px;min-height:63px;font-weight:600;box-shadow:0 9px 22px -12px var(--button)}
@@ -110,10 +112,11 @@ input{display:block;width:100%;background:var(--surface);padding:11px 15px;borde
   .stage-box{height:clamp(248px,min(83vw,40svh),421px)}
   .controls{gap:8px;margin:0}
   #hint{font-size:12px;margin-top:6px}
-  .fund{padding-top:15px}
+  .fund{padding-top:10px}
+  .stock{margin-bottom:10px}
   .money{font-size:15px}
   .money strong{font-size:1.59em}
-  .meter{height:10px;margin:9px 0 22px}
+  .meter{height:10px;margin:9px 0 15px}
   .fill svg{width:26px;height:26px}
   .primary{min-height:54px;font-size:17px}
   .fine{font-size:13px;margin-top:10px}

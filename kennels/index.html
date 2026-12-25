@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#e9f8fb">
   <title>Строим вольеры · Догпорт</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./styles.css">
-  <script defer src="./app.js?v=004b3447b2"></script>
-  <link rel="stylesheet" href="./dogs/residents.css?v=c6c81f6b03">
+  <link rel="stylesheet" href="./styles.css?v=596db307bc">
+  <script defer src="./app.js?v=dcfeb33c88"></script>
+  <link rel="stylesheet" href="./dogs/residents.css?v=ef85e6d113">
   <meta name="robots" content="noindex,nofollow">
 </head>
 <body data-scene="yard">
@@ -30,6 +30,11 @@
       <div id="viewport"><canvas id="scene" tabindex="0" aria-label="Вольер и собака. Вращайте стрелками вправо и влево. Пробел возвращает исходный вид."></canvas>
       <p id="fallback" hidden>Для показа модели включите WebGL 2 в браузере.</p>
       <div id="reaction" role="status"></div>
+      <div id="plan-note" role="status" hidden>Готовый проект · сумма не изменилась</div>
+      </div>
+      <div id="playback">
+        <button id="play" type="button">Бросить мяч</button>
+        <button id="preview" type="button" aria-pressed="false">Готовый проект</button>
       </div>
       <div id="tools">
         <button id="left" aria-label="Повернуть влево"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
@@ -39,9 +44,11 @@
       </div>
     </section>
     <section class="fund" aria-label="Условный сбор">
+      <div class="legend"><span>Собрано</span><span>Осталось собрать</span></div>
       <div class="status"><span id="phase" aria-live="polite"></span><span id="percent"></span></div>
       <div class="bar demo-track"><input id="range" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях"><div></div></div>
       <div class="total"><strong id="total"></strong><span>из 20 000 ₽</span></div>
+      <div id="remaining"></div>
       <button class="primary" id="help"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg><span>Помочь с вольером</span></button>
       <small id="notice">Все суммы условные. Деньги не списываются.</small>
     </section>

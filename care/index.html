@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#fff5df">
   <title>Сбор на лечение собаки · Догпорт · Демо</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./style.css">
-  <script defer src="./app.js?v=290b17e0a7"></script>
-  <link rel="stylesheet" href="./dogs/residents.css?v=c6c81f6b03">
+  <link rel="stylesheet" href="./style.css?v=cc63ef2959">
+  <script defer src="./app.js?v=052b7cbc11"></script>
+  <link rel="stylesheet" href="./dogs/residents.css?v=ef85e6d113">
   <meta name="robots" content="noindex,nofollow">
 </head>
 <body data-theme="garden">
@@ -25,12 +25,12 @@
     <section class="intro">
       <div class="label">На лечение собаки</div>
       <h1 id="title">Сад <em>заботы</em></h1>
-      <p class="copy" id="copy">Пусть рядом с псом распустятся цветы. Каждый взнос помогает приблизиться к цели.</p>
+      <p class="copy" id="copy">Собираем на лечение. Чем больше сумма, тем больше цветов в саду обретает цвет.</p>
     </section>
     <section class="visual" aria-label="Интерактивная миниатюра">
       <div class="stage">
         <canvas id="view" tabindex="0" role="img" aria-label="Пёс в саду. Стрелки вправо и влево поворачивают сцену. Пробел позволяет погладить пса."></canvas>
-        <img id="fallback" hidden alt="">
+        <canvas id="fallback" role="img" width="864" height="762" hidden></canvas>
         <output id="thanks" role="status" hidden></output>
       </div>
       <div class="tools">
@@ -47,6 +47,7 @@
     <section class="fund" aria-label="Демонстрационный сбор">
       <div class="amounts"><strong id="raised">14 000 ₽</strong> <span>из 25 000 ₽</span> <b id="percent">56%</b></div>
       <div class="demo-track care-meter"><input id="range" type="range" min="0" step="1" aria-label="Изменить сумму пробного сбора в рублях"><div class="fill"></div></div>
+      <p class="remaining" id="remaining"></p>
       <button class="primary" id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg><span>Помочь с лечением</span></button>
       <p class="note">Это пример. Сбор для конкретной собаки не открыт. Списаний нет.</p>
     </section>
