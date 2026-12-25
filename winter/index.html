@@ -8,8 +8,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Сено для собак · Догпорт · Демонстрация</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./app.css?v=b4cf1ca781">
-<script src="./hay.js?v=a05b0b5426" defer></script>
+<link rel="stylesheet" href="./app.css?v=24d7b33436">
+<script src="./hay.js?v=e50c12ecc5" defer></script>
 </head>
 <body>
 <main id="page" data-mode="0">
@@ -34,11 +34,15 @@
   </section>
   <div id="progress">
     <p id="appealShort">С сухим сеном в будках собакам теплее спать зимой.</p>
-    <p id="report" hidden role="status">В примере сено разложено. Фотоотчёта о закупке и утеплении пока нет.</p>
+    <p id="report" hidden role="status">В демо все 15 тюков разложены по вольерам. Деньги не списываются.</p>
     <div class="row"><b id="money">0 ₽</b><span>из 50 000 ₽ · пример</span></div>
     <div class="row" id="units"><span id="baleCount">Тюков 0 из 15</span><span id="remainder">Осталось 50 000 ₽</span></div>
     <input id="range" type="range" aria-label="Пример суммы сбора" min="0" max="50000" step="1" value="0">
-    <button class="primary" id="give"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 -1 12 6 17 -1 27 5 21 12Z"/></svg><span>Помочь с сеном</span></button>
+    <div class="winter-actions">
+      <button class="primary" id="give"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 -1 12 6 17 -1 27 5 21 12Z"/></svg><span>Помочь с сеном</span></button>
+      <button type="button" class="play-ending" id="replay" hidden>Повторить финал</button>
+      <button type="button" class="get-card" id="postcard" aria-haspopup="dialog" hidden>Моя открытка</button>
+    </div>
   </div>
   <footer>
     <div class="tools">

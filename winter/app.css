@@ -112,3 +112,60 @@ label,small{font-size:14px;color:#d9e7f2}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 #tail-link{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;margin-top:16px;border-radius:25px;background:var(--sun,#ffdf94);color:#15283c;font-weight:650;text-decoration:none}
 #tail-link:hover{background:#fff1b7}
+
+/* Сохраняем высоту панели, чтобы шар не прыгал при открытии повтора и открытки. */
+.winter-actions{display:flex;gap:8px;align-items:stretch}
+.winter-actions>button{flex:1 1 0;min-width:0;min-height:50px;border-radius:32px;font-size:clamp(14px,1.25vw,16px);line-height:1.13;padding:5px 8px}
+.winter-actions #replay,.winter-actions #postcard{border:1px solid #fff7dd88;background:#08123167}
+.winter-actions #give[hidden]~#postcard{background:var(--sun);color:#15283c;border-color:transparent}
+.winter-actions #give:not([hidden]):has(~#postcard:not([hidden])) svg{display:none}
+.winter-actions button:hover{filter:brightness(1.09)}
+body dialog.postcard{--line:#fff4ec4d;--cream:#fff8e9;--peach:#ffda8b;--wine:#122f40;--muted:#e3effb;background:linear-gradient(154deg,#102540,#114856)}
+body dialog.postcard canvas{z-index:auto;touch-action:pan-y}
+body:has(#page[data-mode="1"]) dialog.postcard{--peach:#ffbaa2;background:linear-gradient(155deg,#24183b,#722945)}
+body:has(#page[data-mode="2"]) dialog.postcard{--peach:#ffe287;background:linear-gradient(155deg,#070e27,#153b6b)}
+@media(max-height:740px){.winter-actions>button{min-height:44px}}
+@media(max-width:375px),(orientation:landscape) and (max-height:560px){
+ .winter-actions{gap:5px}.winter-actions>button,#give:has(~#postcard:not([hidden])){font-size:13px;padding:4px;min-height:38px}
+}
+
+#page:is([data-phase=delivery],[data-phase=report]) .tag:after{display:none}
+#page:is([data-phase=delivery],[data-phase=report]) .tag{background:#0d1b32e6;z-index:1}
+@media(min-height:710px) and (max-width:800px){
+ #page:is([data-phase=delivery],[data-phase=report]) .tag img{display:block;width:17px;height:17px}
+ #page:is([data-phase=delivery],[data-phase=report]) .tag{padding:3px 7px 3px 3px;gap:4px}
+}
+
+body .residents .resident[hidden],body #help[hidden],body .scene-rewards[hidden],body .scene-rewards button[hidden],body dialog.postcard [hidden]{display:none!important}
+@media(max-width:600px){
+ body .residents.projected:has(.resident:nth-child(3):not([hidden])) button.resident{font-size:12px;padding:5px 9px}
+}
+body .fund .scene-rewards{display:flex;gap:6px;margin:12px 0 0}
+body .fund .scene-rewards button{flex:1;min-width:0;margin:0;padding:9px 5px;min-height:48px;color:var(--cream);background:#20193287;border-radius:32px;border:1px solid var(--line);font:500 clamp(13px,3.8vw,16px)/1.2 Rubik,sans-serif;cursor:pointer}
+body .fund .scene-rewards button.get-card{background:var(--peach);color:var(--wine);border:0}
+body .fund.is-complete #help{min-height:36px;font-size:15px;background:transparent;color:var(--cream);border:0;box-shadow:none;padding-block:5px}
+.gift-flight{position:fixed;z-index:45;pointer-events:none;inset:0;overflow:hidden}
+.gift-flight i{position:absolute;left:0;top:0;width:8px;height:8px;border-radius:50%;background:#ffdf88;box-shadow:0 0 11px #ffbc49}
+.gift-flight i:first-child{width:37px;height:34px;background:none;box-shadow:none;filter:drop-shadow(0 0 9px #ffa34c)}
+.gift-flight i svg{display:block;width:100%;height:100%}
+body dialog.postcard{position:fixed;inset:0;width:min(656px,94vw);max-width:94vw;max-height:93dvh;margin:auto;padding:21px;border-radius:28px;overflow:auto;text-align:left}
+body dialog.postcard[open]{display:flex;align-items:center;gap:26px}
+body dialog.postcard canvas{display:block;width:min(48%,37vh);height:auto;max-height:none;aspect-ratio:9/16;border-radius:17px;box-shadow:0 5px 25px #130a2940;flex:none;pointer-events:none;position:static}
+body dialog.postcard .dismiss-card{display:block;position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;font:24px/1 Rubik,sans-serif;padding:0;cursor:pointer}
+body .card-tools{flex:1;min-width:0;width:100%;display:flex;flex-direction:column;gap:10px;color:var(--cream)}
+body dialog.postcard h2{color:inherit;margin:0 0 8px;font:650 27px/1.1 Rubik,sans-serif;letter-spacing:-.03em}
+body .postcard .card-tools label{color:inherit;display:block;font:480 14px/1.3 Rubik,sans-serif;margin:0}
+body .postcard label span{font-size:12px;color:#ffdbc8;display:inline}
+body .postcard .card-tools input{display:block;margin:6px 0 2px;padding:8px 14px;width:100%;min-height:44px;color:white;font:400 16px/1.2 Rubik,sans-serif;border:1px solid var(--line);border-radius:14px;background:#1a1631;text-align:left}
+body .card-tools input::placeholder{color:#d7c1d0}
+body .postcard .card-tools :is(button,a){display:flex;justify-content:center;align-items:center;text-align:center;width:100%;box-sizing:border-box;padding:9px 5px;min-height:44px;margin:0;cursor:pointer;background:var(--peach);color:var(--wine);font:580 16px/1.15 Rubik,sans-serif;border:0;border-radius:28px;text-decoration:none}
+body .postcard .card-tools :is(.save-card,.send-card){color:var(--cream);background:#20193287;border:1px solid var(--line)}
+body .postcard .card-tools :disabled{opacity:.6;cursor:progress}
+body dialog.postcard small{display:block;text-align:center;font:400 13px/1.3 Rubik,sans-serif;color:var(--muted);margin:0}
+@media(max-width:600px){
+ body dialog.postcard[open]{display:block;width:min(390px,94vw);padding:16px}
+ body dialog.postcard canvas{width:min(65%,26dvh);margin:0 auto 15px}
+ body dialog.postcard h2{margin-bottom:2px;font-size:21px}
+ body .card-tools{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){.gift-flight{display:none}}
