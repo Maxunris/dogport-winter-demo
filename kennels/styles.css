@@ -79,7 +79,7 @@ dialog .primary{margin:15px 0 0}
  em{display:inline-block;margin-left:2px}
  .intro p{font-size:16px;text-align:center;max-width:22em;margin:10px auto 0}
  .art{margin:2px 0 18px}
- #viewport{min-height:0;height:clamp(250px,77vw,420px);flex:none;margin:0 -4vw}
+ #viewport{min-height:0;height:clamp(269px,84vw,470px);flex:none;margin:0 -4vw}
  #tools button{min-height:36px;min-width:40px;font-size:13px}
  #tools{padding:2px}
  .bar{margin:10px 0;height:8px}.bar div:after{width:10px;height:10px}

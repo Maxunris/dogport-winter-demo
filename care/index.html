@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff5df">
+  <meta name="theme-color" content="#15162f">
   <title>Сбор на лечение собаки · Догпорт · Демо</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css?v=cc63ef2959">
-  <script defer src="./app.js?v=052b7cbc11"></script>
-  <link rel="stylesheet" href="./dogs/residents.css?v=ef85e6d113">
+  <script defer src="./app.js?v=c041c6bfdd"></script>
+  <link rel="stylesheet" href="./dogs/residents.css?v=47adaa6bc7">
   <meta name="robots" content="noindex,nofollow">
 </head>
 <body data-theme="garden">
@@ -29,7 +29,7 @@
     </section>
     <section class="visual" aria-label="Интерактивная миниатюра">
       <div class="stage">
-        <canvas id="view" tabindex="0" role="img" aria-label="Пёс в саду. Стрелки вправо и влево поворачивают сцену. Пробел позволяет погладить пса."></canvas>
+        <canvas id="view" tabindex="0" role="img" aria-label="Пёс в саду. Стрелки вправо и влево поворачивают сцену. Пробел — «Позвать бабочек»."></canvas>
         <canvas id="fallback" role="img" width="864" height="762" hidden></canvas>
         <output id="thanks" role="status" hidden></output>
       </div>
@@ -37,7 +37,7 @@
         <button id="pause" class="round" aria-label="Остановить анимацию" title="Остановить анимацию">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path id="pause-icon" d="M8 6v12m8-12v12"/></svg>
         </button>
-        <button id="pet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg>Погладить пса</button>
+        <button id="pet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></svg><span id="pet-action">Позвать бабочек</span></button>
         <button id="home" class="round" aria-label="Исходный ракурс" title="Исходный ракурс">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 .6 6M4 4v6h6"/></svg>
         </button>

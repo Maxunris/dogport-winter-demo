@@ -1,11 +1,19 @@
 import "./story.js?v=f2a3e9ccb9";
 import {returnLink} from './routes.js?v=70f3a2d23e'
-const entry=returnLink(new URLSearchParams(location.search).get('from'))
+const originScene=new URLSearchParams(location.search).get('from')
+const entry=returnLink(originScene)
+const permalink=document.querySelector('[aria-current=page]').href
 if(entry){
   const back=document.getElementById('back-to-scene')
-  back.href=new URL('../../'+entry.path,document.querySelector('[aria-current=page]').href).href
+  back.href=new URL('../../'+entry.path,permalink).href
   back.textContent='← '+entry.text
   back.hidden=false
+  // Листая альбом, посетитель сохраняет путь к исходному сбору.
+  for(const link of document.querySelectorAll('[data-profile],.counter a,footer a:not([href^="#"]),a.brand')){
+    const next=new URL(link.href)
+    next.searchParams.set('from',originScene)
+    link.href=next.href
+  }
 }
 import {preview} from './flow.js?v=278a07dd91'
 const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
@@ -82,7 +90,7 @@ function info(title,text) {
   $('#return').onclick=()=>dialog.close()
 }
 $('#share').onclick=async()=>{
-  const url=new URL($('[aria-current=page]').href)
+  const url=new URL(permalink)
   try {
     await navigator.clipboard.writeText(url.href)
     notice('Ссылка на страницу скопирована')

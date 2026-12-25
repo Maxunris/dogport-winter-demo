@@ -37,3 +37,130 @@ dialog.resident-card{position:fixed;max-height:90svh;overflow:auto;width:min(365
 .resident-card .to-tail span{font-size:21px;line-height:1}
 .resident-card .to-tail:hover{background:#0b3730}
 @media(max-height:660px){.resident-card img{height:27svh}.resident-card section{padding:15px 20px}}
+
+/* Единая палитра витрин. Меняется только подсветка горизонта за миниатюрой. */
+html:root {background:transparent;color-scheme:dark}
+html:root body {
+  --night:#17162f;--cream:#fff8e9;--peach:#ffb792;--wine:#401e34;
+  --ink:var(--cream);--muted:#f2dfed;--accent:var(--peach);
+  --line:#ffefeb50;--rule:var(--line);--track:#fff0eb4a;--bar:var(--peach);
+  --start:var(--night);--paper:var(--night);--bg:var(--night);
+  --glass:#201c3e80;--veil:var(--glass);--surface:var(--glass);
+  --active:var(--cream);--activeText:var(--night);--shade:#0b0a244f;
+  --on:var(--wine);--label:var(--wine);--button:var(--peach);--btn:var(--peach);
+  --haze:#e569584a;--horizon:#683051;--ax:73%;
+  --sky:radial-gradient(ellipse 52% 47% at var(--ax) 48%,var(--haze),transparent 90%),
+        linear-gradient(168deg,#15162f 3%,#302048 36%,var(--horizon) 71%,#452044 102%);
+  color:var(--ink);background:var(--sky);min-height:100svh
+}
+html[data-view] body {--ax:26%}
+html[data-view=kitchen] body{--horizon:#7c3047;--haze:#ff985940}
+html[data-view=mill] body{--horizon:#553061;--haze:#b087ff54}
+html body[data-scene=yard]{--haze:#4ac6ca4a;--horizon:#483664}
+html body[data-scene=wood]{--haze:#ff935650;--horizon:#733149}
+html body[data-scene=snow]{--haze:#57dcca55;--horizon:#343664}
+html body[data-theme=garden]{--haze:#ec83964a;--horizon:#722950}
+html body[data-theme=clinic]{--haze:#6acccc54;--horizon:#513663}
+html body[data-theme=sky]{--haze:#a183ff50;--horizon:#413368}
+@media(max-width:860px){html:root body{--ax:50%}}
+body:before,.wide-scene:before{
+  content:'';pointer-events:none;position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 20% 39%,#ffead58c 0 .8px,transparent 1.5px) 0 0/251px 157px,
+    radial-gradient(circle at 86% 28%,#fff5de70 0 .7px,transparent 1.1px) 0 0/131px 223px,
+    radial-gradient(circle at 67% 72%,#ffffff54 .5px,transparent 1.4px) 0 0/207px 91px;
+  mask-image:linear-gradient(#0006,#000 38%,#0007 65%,transparent)
+}
+html body header img.brand,html body header img{filter:brightness(0) invert(1)}
+body header .brand:not(img){background-color:var(--cream)}
+body header nav{border-color:var(--line);background:#19173291;box-shadow:inset 0 1px 5px #0907192a}
+body header nav button{color:var(--ink);border-radius:50px}
+html body header nav button[aria-pressed=true]{background:var(--cream);color:var(--night);box-shadow:0 2px 6px var(--shade)}
+body header :is(.badge,.demo){color:#fff3e4}
+body main :is(.intro p,.note,.fine,small,.hint,#hint){color:var(--muted)}
+body .controls button, body .tools button,body #tools,body #playback button,button.enlarge{
+  color:var(--cream);background:#20193287;border:1px solid var(--line);border-radius:40px
+}
+body :is(.controls,.tools,#playback) :is(#play,#pet){background:#46223d91;border-color:#ffcdbbba;color:var(--cream)}
+body #playback #preview[aria-pressed=true]{color:var(--night);background:var(--cream)}
+body .demo-track{background:var(--track)}
+body .demo-track :is(.fill,div){background:linear-gradient(90deg,#ff9a82,#ffc598)}
+body .demo-track :is(.fill,div):after{background:var(--peach);border-color:#fff9ed}
+body .demo-track .fill svg{box-shadow:0 0 0 2px var(--cream);color:var(--wine)}
+body .residents .resident{background:#1b1935ed;border-color:#ffedea9e}
+body .residents button.resident:is(:hover,:focus-visible){background:#532443}
+body :is(.primary,.resident-card .to-tail){
+  color:#38192e;background:#ffb693;border-radius:48px;box-shadow:0 6px 26px #230c2329,inset 0 1px #ffe4c7
+}
+body .primary svg{color:#a64440;fill:currentColor}
+body #reaction{background:#211b38}
+body dialog,body dialog.resident-card{
+  --paper:#211c3a;--ink:#fff8ec;--accent:#ffb994;--muted:#f5e1eb;--line:#fff4ec4d;
+  background:linear-gradient(145deg,#241e40 12%,#532642);border:1px solid var(--line);
+  color:var(--ink);box-shadow:0 22px 65px #0e0a2670
+}
+body dialog::backdrop{background:#0b081ebb;backdrop-filter:blur(6px)}
+body dialog :is(small,#notice,#disclaimer){color:var(--muted)}
+body dialog :is(#close,[data-close],button[aria-label="Закрыть"]){background:#231e3eee;color:var(--cream)}
+body dialog input#amount,body dialog button[data-amount]{color:var(--cream);border:1px solid var(--line);background:#1c1834aa}
+body dialog :is(.presets,#presets) button[aria-pressed=true]{background:var(--cream);color:var(--night);border-color:transparent}
+body dialog :is(#rest,#finish,#error){color:#ffc19c}
+body :is(button,input,a,canvas):focus-visible{outline:3px solid #fff4d6;outline-offset:3px}
+@media(hover:hover){
+  body :is(.primary,.resident-card .to-tail):hover{background:#ffc9a9;color:#34172a}
+  body :is(.controls,.tools,#playback,nav) button[aria-pressed=false]:hover,body button.enlarge:hover{background:#ffffff24}
+}
+/* Разворот внутри страницы работает и во встроенных мобильных браузерах. */
+button.enlarge{
+  display:inline-flex;flex:none;align-items:center;justify-content:center;min-width:42px;width:42px;
+  height:42px;min-height:42px;cursor:pointer;padding:0;touch-action:manipulation
+}
+.enlarge svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tools button.enlarge{border:0;background:transparent}
+html:has(.wide-scene){overflow:hidden}
+body main section.wide-scene {
+  --ax:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  isolation:isolate;position:fixed;inset:0;z-index:20;margin:0;width:100%;height:100%;
+  padding:max(8px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));background:var(--sky)
+}
+body .wide-scene :is(.stage-box,#viewport,.stage){flex:1;min-height:0;margin:0;width:100%;height:auto}
+.wide-scene :is(.controls,.tools,#tools,#playback){flex:none}
+.wide-scene :is(#hint,.hint){display:none}
+.wide-scene .enlarge{color:var(--night);background:var(--cream)}
+@media(max-width:385px){
+  body :is(.controls,.tools){gap:5px}
+  body :is(.controls,.tools) :is(#play,#pet){padding-inline:10px;font-size:13px}
+  body :is(.controls,.tools) :is(.round,.enlarge){min-width:38px;width:38px;min-height:38px;height:38px}
+}
+body dialog #close{border-radius:50%}
+body dialog button[data-amount]{transition:transform .15s}
+body .wide-scene #tools .enlarge{color:var(--night);background:var(--cream)}
+.zoom-tools{display:none}
+.wide-scene .zoom-tools{
+  display:flex;align-items:center;justify-content:space-between;width:min(95%,760px);
+  padding:0 10px 0 14px;min-height:44px;gap:8px;flex:none
+}
+.zoom-tools strong{font:600 clamp(16px,4.4vw,25px)/1.1 Rubik,sans-serif}
+.zoom-tools div{display:flex;align-items:center;padding:3px;border:1px solid var(--line);border-radius:40px}
+.zoom-tools button{border:0;border-radius:20px;min-height:38px;min-width:42px;padding:0 10px;font-size:14px;font-weight:550}
+.zoom-tools button[aria-pressed=true]{color:var(--night);background:var(--cream)}
+@media(max-height:500px) and (orientation:landscape){
+ .wide-scene .zoom-tools{position:absolute;z-index:4;right:9px;top:8px;width:auto;padding:0;background:#191933dd;border-radius:40px}
+ .zoom-tools strong{display:none}
+ .wide-scene #playback{position:absolute;top:8px;left:8px;z-index:4}
+}
+@media(max-width:760px){
+ body[data-scene] .art{margin-bottom:7px}
+ body[data-scene] .legend{margin-bottom:6px}
+ body[data-scene] #tools button{min-width:35px}
+ body[data-scene] #home{font-size:12px}
+ body[data-scene] .intro p{font-size:15px;margin-top:6px}
+}
+@media(max-width:760px){
+  body[data-scene] main{padding-top:12px}
+  body[data-scene] header{padding:14px 0 0;row-gap:12px}
+  body[data-scene] #tools{margin-block:0}
+  body[data-scene] .fund #help{margin-top:10px}
+  body[data-scene] .art:not(.wide-scene) #viewport{height:clamp(253px,min(84vw,38svh),470px)}
+  body[data-scene] .fund #remaining{font-size:14px}
+}
