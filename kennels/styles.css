@@ -43,10 +43,12 @@ small{text-align:center;display:block;font-size:13px}
 canvas{display:block;position:absolute;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 canvas:active{cursor:grabbing}
 #viewport:before{content:'';position:absolute;bottom:2%;left:18%;width:68%;height:19%;background:radial-gradient(ellipse,var(--shade) 4%,transparent 68%);pointer-events:none}
-#reaction,#fallback{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
-#reaction{bottom:4%;border-radius:30px;padding:10px 18px;font-weight:550;color:#fff;background:#153e41;box-shadow:0 4px 18px var(--shade);white-space:nowrap}
+#fallback{position:absolute;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none}
 #reaction:empty{display:none}
-#fallback{top:35%;width:75%}
+#fallback{inset:0 12% 39px;margin:0;transform:none;font-size:14px}
+#fallback:not([hidden]){display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}
+#fallback img{display:block;min-height:0;max-height:80%;max-width:96%;border-radius:24px;object-fit:cover}
+#scene[hidden],body #tools[hidden]{display:none}
 #tools{margin:4px auto;gap:2px;background:var(--veil);border:1px solid var(--line);border-radius:30px;padding:3px}
 #tools button{min-width:42px;min-height:42px;border-radius:25px;font-size:14px}
 #motion{border-left:1px solid var(--line)}
@@ -101,7 +103,6 @@ dialog .primary{margin:15px 0 0}
 #playback button{padding:0 16px;min-height:44px;border-radius:25px;border:1px solid var(--line);font-size:14px;font-weight:550;background:var(--veil)}
 #playback #play,#playback [aria-pressed=true]{background:var(--ink);color:var(--start)}
 #playback[hidden]{display:none}
-#reaction{bottom:auto;top:3%;z-index:3;max-width:95%;white-space:normal;width:max-content}
 @media(max-width:760px){
   #playback button{padding:0 11px;font-size:13px}
   .legend{font-size:13px;margin:0 0 9px}
@@ -113,4 +114,4 @@ dialog .primary{margin:15px 0 0}
 
 #playback button[hidden]{display:none}
 #plan-note{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:max-content;max-width:96%;padding:7px 12px;font-size:13px;font-weight:550;border-radius:20px;text-align:center;background:var(--ink);color:var(--start);pointer-events:none}
-#reaction:not(:empty)+#plan-note{display:none}
+#reaction{align-self:center;max-width:96%;margin:0 auto 5px;padding:7px 12px;border-radius:22px;color:var(--ink);font-size:14px;font-weight:550;text-align:center;pointer-events:none}

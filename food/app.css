@@ -131,3 +131,8 @@ input{display:block;width:100%;background:var(--surface);padding:11px 15px;borde
   #presets button{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+@media(max-width:480px){
+  body .residents:not(.projected){gap:3px}
+  body .residents:not(.projected) button.resident{font-size:12px;padding:5px 7px}
+}
