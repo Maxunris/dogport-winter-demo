@@ -6,45 +6,44 @@
 <meta name="theme-color" content="#07192c">
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Сено для собак · Догпорт · Демонстрация</title>
+<title>Сено для приюта · Зимняя открытка Догпорта</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="./app.css?v=24d7b33436">
-<script src="./hay.js?v=e50c12ecc5" defer></script>
+<link rel="stylesheet" href="./app.css?v=3691eb6006">
+<script src="./hay.js?v=d8b26bb7ac" defer></script>
+<meta name="description" content="Зимняя история Догпорта. Познакомьтесь с собаками, соберите стог в снежном шаре и сохраните свою открытку. Все суммы демонстрационные.">
 </head>
-<body>
-<main id="page" data-mode="0">
+<body class="night">
+<main>
+<div id="page" tabindex="-1" aria-labelledby="campaign">
+  <button type="button" class="skip" data-jump="dogs">К историям собак</button>
   <canvas id="view" aria-label="Заснеженный двор Догпорта. Поверните шар пальцем, мышью или стрелками." tabindex="0"></canvas>
   <div id="shade"></div>
-  <header>
-    <img alt="Догпорт" src="./assets/logo.svg">
-    <nav aria-label="Варианты снежного шара">
-      <button aria-pressed="true">Хрусталь</button><button aria-pressed="false">Карусель</button><button aria-pressed="false">Сияние</button>
-    </nav>
-    <span class="demo">Демо · без списаний</span>
-  </header>
-  <div id="stage">
-    <button class="tag" hidden><img alt="" src="./assets/gelya.webp">Геля</button>
-    <button class="tag" hidden><img alt="" src="./assets/sanni.webp">Санни</button>
-    <button class="tag" hidden><img alt="" src="./assets/alfa.webp">Альфа</button>
-  </div>
-  <section>
-    <div class="caps">Сено для приюта</div>
-    <h1>Снежный <em>шар</em></h1>
-    <p id="thought"><span id="quote"></span><span id="speaker"></span></p>
-  </section>
-  <div id="progress">
+  <div class="drift" aria-hidden="true"></div>
+<header><img class="brand" alt="Догпорт" src="./assets/logo.svg"><span class="demo">Демо · без списаний</span></header>
+  <div id="progress" tabindex="-1"><div class="caption"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 1v30M3 8.5l26 15M3 23.5l26-15M12 5l4 4 4-4M12 27l4-4 4 4M4 13l6-1-2-5m-4 12 6 1-2 5m20-6-6 1 2 5m4-12-6-1 2-5"/></svg><h2 class="scene-title" id="scene-title">Снежный <em>шар</em></h2></div><div class="cause"><h1 id="campaign">Сено для <span>приюта<svg aria-hidden="true" viewBox="0 0 236 19" preserveAspectRatio="none"><path d="M4 14Q96 -4 230 9M65 15Q138 8 201 14"/></svg></span></h1>
     <p id="appealShort">С сухим сеном в будках собакам теплее спать зимой.</p>
     <p id="report" hidden role="status">В демо все 15 тюков разложены по вольерам. Деньги не списываются.</p>
-    <div class="row"><b id="money">0 ₽</b><span>из 50 000 ₽ · пример</span></div>
-    <div class="row" id="units"><span id="baleCount">Тюков 0 из 15</span><span id="remainder">Осталось 50 000 ₽</span></div>
-    <input id="range" type="range" aria-label="Пример суммы сбора" min="0" max="50000" step="1" value="0">
-    <div class="winter-actions">
-      <button class="primary" id="give"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 -1 12 6 17 -1 27 5 21 12Z"/></svg><span>Помочь с сеном</span></button>
+    </div><div class="collection"><div class="numbers"><div class="row"><b id="money">27 500 ₽</b><span>из 50 000 ₽ · пример</span></div>
+    <div class="row" id="units"><span id="baleCount">Тюков 8 из 15</span><span id="remainder">Осталось 22 500 ₽</span></div>
+    <input id="range" type="range" aria-label="Сумма в примере. Передвиньте ползунок, чтобы изменить стог" min="0" max="50000" step="1" value="27500">
+    </div><div class="winter-actions">
+      <button class="primary" id="give" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M12 21 3 12C-3 5 7 -1 12 6 17 -1 27 5 21 12Z"/></svg><span>Помочь с сеном</span></button>
       <button type="button" class="play-ending" id="replay" hidden>Повторить финал</button>
       <button type="button" class="get-card" id="postcard" aria-haspopup="dialog" hidden>Моя открытка</button>
     </div>
   </div>
-  <footer>
+    <aside class="voice"><img src="./assets/alfa.webp" id="who" alt=""><p id="thought"><span id="quote"></span><span id="speaker"></span></p></aside>
+  </div>
+  <button class="meet" data-jump="dogs">Знакомьтесь с собаками <span aria-hidden="true">↓</span></button>
+  <div id="stage">
+    <div id="poster" hidden>
+      <img alt="Геля" src="./assets/gelya.webp" id="preview" hidden>
+      <p>В этом браузере вместо объёмного шара доступны фотографии собак.</p>
+    </div>
+    <button aria-haspopup="dialog" class="tag" hidden><img alt="" src="./assets/gelya.webp">Геля</button>
+    <button aria-haspopup="dialog" class="tag" hidden><img alt="" src="./assets/sanni.webp">Санни</button>
+    <button aria-haspopup="dialog" class="tag" hidden><img alt="" src="./assets/alfa.webp">Альфа</button>
+  </div><footer>
     <div class="tools">
       <button id="pause" aria-label="Пауза" title="Пауза"></button>
       <button id="again" aria-label="Начать заново" title="Начать заново"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
@@ -55,22 +54,142 @@
       <button id="special" class="glass">Рисовать</button>
       <button id="action" class="glass"><svg viewBox="0 0 24 24"><path d="M6 17a8 8 0 1 1 12 0H6zm-1 4h14M1 6l2-3m18 0 2 3M9 10l3 2 3-2m-3-3v6"/></svg><span id="actionName">Встряхнуть шар</span></button>
     </div>
-  </footer>
-  <div id="notice" role="status" hidden></div>
+  </footer>  <div id="notice" role="status" hidden></div>
   <noscript>Для просмотра снежного шара включите JavaScript.</noscript>
+</div>
+  <div class="chapters">
+  <div class="drift" aria-hidden="true"></div>
+  <section class="friends" aria-labelledby="dogs">
+    <div class="wrap">
+      <div class="friends-title">
+        <h2 tabindex="-1" id="dogs">Кто живёт <span>в шаре?</span></h2>
+        <p>Выберите фотографию, чтобы познакомиться с собакой.</p>
+      </div>
+      <div class="portraits">
+        <button data-dog="0" aria-haspopup="dialog">
+          <span class="print"><img src="./assets/gelya.webp" alt="" width="576" height="768">
+            <span class="signature">Геля <span aria-hidden="true">↗</span></span></span>
+          <span class="bio">Любит, когда ей чешут за ушком.</span>
+        </button>
+        <button data-dog="1" aria-haspopup="dialog">
+          <span class="print"><img src="./assets/sanni.webp" alt="" width="680" height="850">
+            <span class="signature">Санни <span aria-hidden="true">↗</span></span></span>
+          <span class="bio">Любит долгие прогулки в компании людей.</span>
+        </button>
+        <button data-dog="2" aria-haspopup="dialog">
+          <span class="print"><img src="./assets/alfa.webp" alt="" width="769" height="1280">
+            <span class="signature">Альфа <span aria-hidden="true">↗</span></span></span>
+          <span class="bio">Всегда готов побегать и поиграть.</span>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="explain" aria-labelledby="hay-title">
+    <div class="wrap hay-layout">
+      <div class="stack">
+        <svg id="haystack" viewBox="-45 -30 640 370" aria-hidden="true">
+          <defs>
+            <linearGradient id="straw" x2="0" y2="1">
+              <stop stop-color="#ffe799"/><stop offset=".46" stop-color="#ffce6f"/><stop offset="1" stop-color="#dfa049"/>
+            </linearGradient>
+            <radialGradient id="haze"><stop stop-color="#ffdb7b" stop-opacity=".42"/><stop offset="1" stop-color="#ffdb7b" stop-opacity="0"/></radialGradient>
+            <g id="spruce" stroke="none">
+              <path d="M-5 0h10v-31h-10" fill="#70492f"/>
+              <path d="M0-202-31-132-18-135-45-83-29-85-59-22Q0-8 59-22L29-85 45-83 18-135 31-132Z" fill="#145866"/>
+              <path d="M0-202-31-132Q-19-130-14-140Q0-129 10-144Q16-132 31-132ZM-22-126-45-83Q-34-76-20-91Q-7-78 3-96Q20-81 24-89Q37-79 45-83L22-126Q-15-111-22-126ZM-33-76-59-22Q-42-10-29-28Q-15-18-3-30Q12-14 26-28Q49-10 59-22L33-76Q8-58-33-76Z" fill="#badde3" />
+              <path d="M-48-36Q-33-24-20-42Q0-33 10-47Q23-34 40-45L53-31Q34-36 20-30Q7-22-6-38Q-20-22-33-32Q-50-22-55-26Z" fill="#ecf8fa"/>
+            </g>
+            <g id="bundle" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="block" stroke-width="2.4" d="M5 8Q6 2 14 3L88 2Q96 4 95 11L97 46Q96 54 88 54L11 55Q3 55 3 48Z"/>
+              <path class="fibers" d="m8 13 13-2m-11 5 5 1m20-6 15 1m-8 5 11-2m6-6 10-1m11 5 9 2M0 24l16 2m-6 5 9-1m15-3 14-1m-9 5 24-1m-9-8 11 1m12 6 22-4m-18 7 11 2M5 44l14-4m-8 8 9-2m15-5 25-2m-7 6 10 1m-24 2 7 1m36-8 13-3m-13 8 8 1" stroke-width="2.1"/>
+              <path class="ties" d="M26 3q-2 23 0 51M73 3q3 27 0 51" stroke-width="5"/>
+              <path class="shine" d="M25 4q-2 22 0 47M72 4q3 27 0 47" stroke-width="1.6"/>
+            </g>
+          </defs>
+          <g stroke="none">
+            <circle cx="414" cy="38" r="80" fill="url(#haze)"/>
+            <path d="M424 8A31 31 0 1 0 443 44Q405 53 424 8" fill="#ffe5a0"/>
+            <g opacity=".44"><use href="#spruce" transform="translate(89 262) scale(.71)"/><use href="#spruce" transform="translate(465 261) scale(.75)"/></g>
+            <use href="#spruce" transform="translate(40 283) scale(.98)"/>
+            <use href="#spruce" transform="translate(518 278) scale(.93)"/>
+            <path d="M-40 284Q51 251 158 275T385 271Q483 249 593 280Q571 328 287 329T-40 284" fill="#abcdd7"/>
+            <path d="M-40 284Q50 269 100 284T310 294Q428 286 520 274L593 280Q549 314 305 313T-40 284" fill="#e1f3f0"/>
+            <ellipse cx="273" cy="299" rx="253" ry="13" fill="#477697" opacity=".49"/>
+          </g>
+          <g id="bales"></g>
+          <g stroke="#fff1d2" fill="none" stroke-width="2.4" stroke-linecap="round">
+            <path d="M123 39v36m-16-27 32 18m0-18-32 18m11-22 5 5 5-5m-10 26 5-5 5 5M461 83v22m-11-11h22M357 18v12m-6-6h12M40 23v16m-8-8h16M174 98v16m-8-8h16"/>
+          </g>
+        </svg>
+        <p id="stack-label">8 из 15 тюков</p>
+      </div>
+      <h2 id="hay-title">Как растёт <span>стог</span></h2>
+      <div class="explanation">
+        <p>В мороз собакам теплее спать на сухом сене. Для всех будок в снежном шаре нужно 15 тюков.</p>
+        <p>Передвиньте ползунок или сделайте пробный взнос. Когда на шкале будет 50 000 ₽, вы увидите, как сено разнесут по вольерам.</p>
+        <button id="try-gift" class="bottom-action" aria-haspopup="dialog">Попробовать взнос</button>
+        <small>Деньги не списываются.</small>
+      </div>
+    </div>
+  </section>
+  <section class="faq" aria-labelledby="questions">
+    <div class="wrap faq-layout">
+      <div class="questions-heading"><h2 id="questions">Вопросы <span>и ответы</span></h2>
+        <svg class="tracks" viewBox="0 0 310 94" aria-hidden="true">
+          <defs><g id="paw-mark" fill="currentColor" stroke="none">
+            <ellipse cx="-11" cy="-3" rx="3.3" ry="5" transform="rotate(-27 -11 -3)"/>
+            <ellipse cx="-4" cy="-10" rx="3.5" ry="5.2" transform="rotate(-8 -4 -10)"/>
+            <ellipse cx="4.6" cy="-10" rx="3.5" ry="5.2" transform="rotate(9 4.6 -10)"/>
+            <ellipse cx="11" cy="-3" rx="3.3" ry="5" transform="rotate(25 11 -3)"/>
+            <path d="M-9 5Q0-8 9 5C14 14 5 12 0 11C-6 13-14 14-9 5" />
+          </g></defs>
+          <use href="#paw-mark" transform="translate(24 43) rotate(118) scale(1.22)"/>
+          <use href="#paw-mark" transform="translate(89 72) rotate(92) scale(1.1)"/>
+          <use href="#paw-mark" transform="translate(142 37) rotate(81) scale(.99)"/>
+          <use href="#paw-mark" transform="translate(204 47) rotate(63) scale(.83)"/>
+          <use href="#paw-mark" transform="translate(240 14) rotate(51) scale(.7)"/>
+        </svg>
+      </div>
+      <div class="answers">
+        <details><summary>Это настоящий сбор?</summary>
+          <p>Это демонстрация. Мы не запрашиваем данные карты и не списываем деньги. После перезагрузки на шкале снова будет 27 500 ₽.</p>
+        </details>
+        <details><summary>Что можно делать со снежным шаром?</summary>
+          <p>Потяните шар в сторону, чтобы повернуть его. Нажмите «Встряхнуть шар», чтобы закружить снег. А если нажать «Рисовать», на стекле можно нарисовать сердце.</p>
+          <p>Чтобы повернуть шар с клавиатуры, перейдите к нему клавишей Tab и нажимайте стрелки влево и вправо.</p>
+        </details>
+        <details><summary>Как увидеть финал?</summary>
+          <p>Переместите ползунок до конца или подтвердите пробный взнос на всю оставшуюся сумму. Собаки получат сено, а огоньки сложатся в сердце. Чтобы посмотреть ещё раз, нажмите «Повторить финал».</p>
+        </details>
+        <details><summary>Как сохранить открытку?</summary>
+          <p>Подтвердите пробный взнос на любую доступную сумму. Нажмите «Моя открытка». Можно вписать имя, скачать картинку или записать семь секунд видео, если браузер поддерживает запись.</p>
+          <p>Ползунок меняет только вид стога. Для открытки нужен пробный взнос. Если ползунок уже у цели, сдвиньте его немного назад.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</div>
 </main>
+<footer class="end"><div class="wrap"><img class="brand" src="./assets/logo.svg" alt="Догпорт">
+  <span>Демо · без списаний</span><button data-jump="page">К снежному шару ↑</button></div>
+</footer>
+<div id="receipt" role="status" hidden></div>
 <dialog id="portrait" aria-labelledby="name">
   <button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
-  <img id="photo" alt=""><div><b id="name"></b><p id="story"></p><a id="tail-link">Мой хвостик <span aria-hidden="true">→</span></a></div>
+  <img id="photo" alt="">
+  <div class="portrait-body" aria-live="polite">
+    <h2 id="name"></h2><p id="story"></p>
+    <button id="next-dog">Следующая история →</button>
+  </div>
 </dialog>
 <dialog id="payment" aria-labelledby="paytitle">
   <form id="payform" novalidate>
     <button type="button" class="dismiss" aria-label="Закрыть окно">×</button>
     <div class="caps">Пробный взнос</div>
     <h2 id="paytitle">Помочь с сеном</h2>
-    <p>Выберите сумму и посмотрите, как вырастет стог.</p>
-    <p id="demo">Это пример. Деньги не спишутся.</p>
-    <div id="amounts"></div>
+    <p>Выберите сумму или введите свою.</p>
+    <p id="demo">Деньги не спишутся.</p>
+    <div id="amounts" role="group" aria-label="Сумма взноса"></div>
     <label for="cash">Своя сумма в рублях</label>
     <input type="text" inputmode="numeric" id="cash" autocomplete="off" maxlength="10" aria-describedby="issues">
     <small id="issues" role="status"></small>

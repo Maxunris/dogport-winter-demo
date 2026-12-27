@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-48 -48 96 96">
+ <defs>
+  <radialGradient id="halo">
+   <stop stop-color="#fffffc" stop-opacity=".96"/><stop offset=".43" stop-color="#deffff" stop-opacity=".55"/>
+   <stop offset=".78" stop-color="#dfffff" stop-opacity=".24"/><stop offset="1" stop-color="#b2ecff" stop-opacity="0"/>
+  </radialGradient>
+  <g id="arm" stroke="#f3ffff" fill="none" stroke-linecap="round">
+    <path d="M0 0V-40 M-9-33 0-25 9-33 M-9-25 0-17 9-25 M-5-38 0-33 5-38" stroke-width="3.5"/>
+    <path d="m-4-29-1-6m9 6 1-6M-12-19 0-11 12-19 M-5-23h-5m15 0h5M-5-9 0-12 5-9" stroke-width="2.5"/>
+    <circle cy="-40" r="2" fill="#fff"/>
+  </g>
+ </defs>
+ <circle r="48" fill="url(#halo)"/>
+ <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+ <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+ <path d="M0-15 13-7.5 13 7.5 0 15-13 7.5-13-7.5Z" fill="#fff" opacity=".8"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 238" preserveAspectRatio="none">
+ <defs>
+  <path id="fir" d="M-3 0V-10L-35-7 -26-16 -32-15 -18-30 -30-26 -21-38 -26-36 -14-53 -23-46 -15-61 -19-58 -10-74 -17-71 -7-91 -12-86 -5-103 -7-101 0-129 5-106 5-110 11-89 7-92 16-75 10-78 20-60 12-65 25-47 15-51 26-33 20-36 30-28 16-31 34-13 27-16 38-7 3-10V0Z"/>
+  <g id="grove"><use href="#fir" transform="scale(.68 .69)"/><use href="#fir" transform="translate(36) scale(.6 .92)"/>
+   <use href="#fir" transform="translate(53) scale(.52 .53)"/><use href="#fir" transform="translate(84) scale(.7 .77)"/>
+   <use href="#fir" transform="translate(124) scale(.74 1.1)"/><use href="#fir" transform="translate(160) scale(.49 .62)"/>
+   <use href="#fir" transform="translate(190) scale(.85 .89)"/></g>
+  <g id="horizon">
+    <use href="#grove"/><use href="#grove" transform="translate(222) scale(1 .8)"/>
+    <use href="#grove" transform="translate(427) scale(1 .61)"/><use href="#grove" transform="translate(627) scale(1 .51)"/>
+    <use href="#grove" transform="translate(840) scale(1 .56)"/><use href="#grove" transform="translate(1051) scale(.9 .74)"/>
+    <use href="#grove" transform="translate(1230) scale(.9 .87)"/><use href="#grove" transform="translate(1422)"/>
+  </g>
+ </defs>
+ <g fill="#367287" opacity=".55"><use href="#horizon" transform="translate(-2 168) scale(1.02 .96)"/>
+ <path d="M0 145Q700 174 1560 143V238H0Z"/></g>
+ <g fill="#143d51"><use href="#horizon" transform="translate(1570 185) scale(-1.05 1.14)"/>
+ <path d="M0 168Q400 160 813 179T1560 169V238H0Z"/></g>
+ <g fill="#0b293e"><use href="#horizon" transform="translate(-97 210) scale(1.08 1.33)"/>
+ <path d="M0 186Q496 212 967 188T1560 185V238H0Z"/></g>
+ <g fill="#06172a">
+ <use href="#fir" transform="translate(48 194) scale(1.4 1.4)"/>
+ <use href="#fir" transform="translate(105 207) scale(.87 .95)"/>
+ <use href="#fir" transform="translate(1449 205) scale(1.32 1.5)"/>
+ <use href="#fir" transform="translate(1511 212) scale(.91 1.09)"/>
+ <path d="M0 177C370 240 633 196 889 204Q1347 221 1560 181V238H0Z"/></g>
+</svg>
